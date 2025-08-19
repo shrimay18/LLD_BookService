@@ -4,8 +4,8 @@ import java.util.*;
 
 public class Service {
     public static void main(String[] args) {
-        DatasetReader reader = new DatasetReader("../books.csv");
-        List<Book> books = reader.readBooksFromCsv();
+        DatasetReader reader = new DatasetReader("C:\\Users\\shrim\\Desktop\\LLM\\books.csv");
+        List<Book> books = reader.readBooks();
         BookService bookService = new BookService(books);
 
         Scanner sc = new Scanner(System.in);

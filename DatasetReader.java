@@ -3,14 +3,14 @@ package Class2;
 import java.io.*;
 import java.util.*;
 
-public class DatasetReader {
+public class DatasetReader implements IDataReader{
     private String filePath;
 
     public DatasetReader(String filePath) {
         this.filePath = filePath;
     }
 
-    public List<Book> readBooksFromCsv() {
+    public List<Book> readBooks() {
         List<Book> books = new ArrayList<>();
 
         try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {

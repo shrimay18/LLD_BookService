@@ -2,7 +2,7 @@ package Class2;
 
 import java.util.*;
 
-public class BookService {
+public class BookService implements IBookService {
     private List<Book> books;
 
     public BookService(List<Book> books) {
