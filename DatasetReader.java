@@ -1,57 +1,49 @@
 package Class2;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
+import java.io.*;
+import java.util.*;
 
 public class DatasetReader {
-    String filePath = "bestsellers with categories.csv"; 
-    String line = "" ;
+    private String filePath;
 
-    // Method to read CSV and return a list of Book objects
+    public DatasetReader(String filePath) {
+        this.filePath = filePath;
+    }
+
     public List<Book> readBooksFromCsv() {
         List<Book> books = new ArrayList<>();
 
         try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
-            boolean isFirstLine = true; // to skip the header row
+            boolean isFirstLine = true;
 
+            String line;
             while ((line = br.readLine()) != null) {
-                // Skip header row (Title, Author, User Rating...)
-                if (isFirstLine) {
+                if (isFirstLine) { // skip header
                     isFirstLine = false;
                     continue;
                 }
 
                 String[] values = line.split(",");
 
-                Book book = new Book(
-                    values[0], // title
-                    values[1], // author
-                    values[2], // userRating
-                    values[3], // reviews
-                    values[4], // price
-                    values[5], // year
-                    values[6]  // genre
-                );
-
-                books.add(book);
+                try {
+                    Book book = new Book(
+                        values[0], // title
+                        values[1], // author
+                        Double.parseDouble(values[2]), // userRating
+                        Integer.parseInt(values[3]),   // reviews
+                        Double.parseDouble(values[4]), // price
+                        Integer.parseInt(values[5]),   // year
+                        values[6]                      // genre
+                    );
+                    books.add(book);
+                } catch (Exception e) {
+                    System.out.println("Skipping invalid row: " + Arrays.toString(values));
+                }
             }
         } catch (IOException e) {
             e.printStackTrace();
         }
 
         return books;
-    }
-
-    public static void main(String[] args) {
-        DatasetReader reader = new DatasetReader();
-        List<Book> books = reader.readBooksFromCsv();
-
-        // Print all books
-        for (Book b : books) {
-            System.out.println(b.getTitle() + " by " + b.getAuthor() + " (" + b.getYear() + ")");
-        }
     }
 }

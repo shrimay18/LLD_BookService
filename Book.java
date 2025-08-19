@@ -1,15 +1,15 @@
 package Class2;
 
 public class Book {
-    String title;
-    String author;
-    String userRating;
-    String reviews;
-    String price;
-    String year;
-    String genre;
+    private String title;
+    private String author;
+    private double userRating;
+    private int reviews;
+    private double price;
+    private int year;
+    private String genre;
 
-    public Book(String title, String author, String userRating, String reviews, String price, String year, String genre) {
+    public Book(String title, String author, double userRating, int reviews, double price, int year, String genre) {
         this.title = title;
         this.author = author;
         this.userRating = userRating;
@@ -19,56 +19,16 @@ public class Book {
         this.genre = genre;
     }
 
-    public String getTitle() {
-        return title;
-    }
-    public String getAuthor() {
-        return author;
-    }
-    public String getUserRating() {
-        return userRating;
-    }
-    public String getReviews() {
-        return reviews;
-    }
-    public String getPrice() {
-        return price;
-    }
-    public String getYear() {
-        return year;
-    }
-    public String getGenre() {
-        return genre;
-    }
-    public void setTitle(String title) {
-        this.title = title;
-    }
-    public void setAuthor(String author) {
-        this.author = author;
-    }
-    public void setUserRating(String userRating) {
-        this.userRating = userRating;
-    }
-    public void setReviews(String reviews) {
-        this.reviews = reviews;
-    }
-    public void setPrice(String price) {
-        this.price = price;
-    }
-    public void setYear(String year) {
-        this.year = year;
-    }
-    public void setGenre(String genre) {
-        this.genre = genre;
-    }
+    public String getTitle() { return title; }
+    public String getAuthor() { return author; }
+    public double getUserRating() { return userRating; }
+    public int getReviews() { return reviews; }
+    public double getPrice() { return price; }
+    public int getYear() { return year; }
+    public String getGenre() { return genre; }
 
-    public void printDetails() {
-        System.out.println("Title: " + title);
-        System.out.println("Author: " + author);
-        System.out.println("User Rating: " + userRating);
-        System.out.println("Reviews: " + reviews);
-        System.out.println("Price: " + price);
-        System.out.println("Year: " + year);
-        System.out.println("Genre: " + genre);
+    @Override
+    public String toString() {
+        return title + " by " + author + " (" + year + ") Rating: " + userRating;
     }
 }
